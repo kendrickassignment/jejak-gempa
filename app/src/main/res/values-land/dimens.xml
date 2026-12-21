@@ -1,0 +1,4 @@
+<resources>
+    <dimen name="header_top">4dp</dimen>
+    <dimen name="header_bottom">6dp</dimen>
+</resources>

@@ -1,0 +1,39 @@
+<resources>
+    <string name="app_name">Jejak Gempa</string>
+    <string name="home_title">Gempa</string>
+    <string name="favorite_title">Favorit</string>
+    <string name="detail_title">Detail gempa</string>
+    <string name="source">Gempa dirasakan  ·  Sumber BMKG</string>
+    <string name="source_detail">Sumber data BMKG  ·  Waktu dalam WIB</string>
+    <string name="refresh">Perbarui laporan</string>
+    <string name="search">Cari wilayah atau kota</string>
+    <string name="all">Semua</string>
+    <string name="four">M ≥ 4</string>
+    <string name="five">M ≥ 5</string>
+    <plurals name="count">
+        <item quantity="other">%1$d laporan</item>
+    </plurals>
+    <string name="updated">Sinkron %1$s</string>
+    <string name="failed">Gagal memperbarui. Periksa koneksi dan coba lagi.</string>
+    <string name="cached">Gagal memperbarui. Data terakhir ditampilkan.</string>
+    <string name="db_error">Data lokal tidak dapat dibaca. Buka kembali aplikasi.</string>
+    <string name="no_matches">Tidak ada laporan yang cocok.
+Coba wilayah lain atau pilih Semua.</string>
+    <string name="back">Kembali</string>
+    <string name="missing">Laporan tidak tersedia. Kembali ke daftar untuk melihat laporan lain.</string>
+    <string name="mag">M %1$s</string>
+    <string name="mag_a11y">Magnitudo %1$s</string>
+    <string name="depth">Kedalaman</string>
+    <string name="depth_value">Kedalaman %1$s</string>
+    <string name="coords">Koordinat pusat gempa</string>
+    <string name="felt">Dirasakan (MMI)</string>
+    <string name="map">Lihat di peta</string>
+    <string name="save">Simpan ke favorit</string>
+    <string name="unsave">Hapus dari favorit</string>
+    <string name="saved">Tersimpan di favorit</string>
+    <string name="write_failed">Perubahan gagal disimpan. Coba lagi.</string>
+    <string name="no_browser">Tidak ada aplikasi yang bisa membuka tautan ini.</string>
+    <string name="notice">Katalog ini bukan layanan peringatan dini.</string>
+    <string name="share">Bagikan laporan</string>
+    <string name="share_report">Gempa dirasakan • %1$s\n%2$s\nMagnitudo %3$s • Kedalaman %4$s\n%5$s\nSumber BMKG • https://www.bmkg.go.id/data/gempabumi\nLaporan kejadian, bukan peringatan dini.</string>
+</resources>

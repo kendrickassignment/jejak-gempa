@@ -1,0 +1,139 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:navigationContentDescription="@string/back"
+        app:navigationIcon="@drawable/ic_back"
+        app:title="@string/detail_title">
+        <ImageButton
+            android:id="@+id/share"
+            style="@style/IconButton"
+            android:layout_gravity="end"
+            android:contentDescription="@string/share"
+            android:src="@drawable/ic_share" />
+    </com.google.android.material.appbar.MaterialToolbar>
+
+    <TextView
+        android:id="@+id/missing"
+        style="@style/BodyText"
+        android:padding="@dimen/gutter"
+        android:text="@string/missing"
+        android:visibility="gone" />
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/scroll"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="@dimen/gutter"
+            android:paddingBottom="24dp">
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_feature">
+
+                <ImageView
+                    android:layout_width="184dp"
+                    android:layout_height="match_parent"
+                    android:scaleType="centerCrop"
+                    android:layout_gravity="end"
+                    android:contentDescription="@null"
+                    android:src="@drawable/rings" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="20dp">
+
+                    <TextView
+                        android:id="@+id/magnitude"
+                        style="@style/Heading"
+                        android:textColor="@color/sun"
+                        android:textSize="34sp" />
+
+                    <TextView
+                        android:id="@+id/title"
+                        style="@style/Heading"
+                        android:layout_marginTop="14dp"
+                        android:textColor="@color/paper" />
+
+                    <TextView
+                        android:id="@+id/date"
+                        style="@style/BodyText"
+                        android:layout_marginTop="10dp"
+                        android:textColor="@color/mint" />
+                </LinearLayout>
+            </FrameLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:background="@drawable/bg_card"
+                android:orientation="vertical"
+                android:paddingHorizontal="20dp"
+                android:paddingBottom="18dp">
+
+                <TextView style="@style/FieldName" android:text="@string/felt" />
+                <TextView android:id="@+id/felt" style="@style/ReportTitle" />
+
+                <TextView style="@style/FieldName" android:text="@string/depth" />
+                <TextView android:id="@+id/depth" style="@style/ReportTitle" />
+
+                <TextView style="@style/FieldName" android:text="@string/coords" />
+                <TextView android:id="@+id/coordinates" style="@style/ReportTitle" />
+            </LinearLayout>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/save"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:minHeight="56dp"
+                app:iconGravity="textStart" />
+
+            <TextView
+                android:id="@+id/error"
+                style="@style/BodyText"
+                android:accessibilityLiveRegion="polite"
+                android:text="@string/write_failed"
+                android:textColor="@color/error"
+                android:visibility="gone" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/map"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="56dp"
+                android:text="@string/map"
+                app:icon="@drawable/ic_map"
+                app:iconGravity="textStart" />
+
+            <TextView
+                style="@style/BodyText"
+                android:gravity="center"
+                android:layout_marginTop="12dp"
+                android:text="@string/source_detail" />
+
+            <TextView
+                style="@style/BodyText"
+                android:gravity="center"
+                android:text="@string/notice"
+                android:textSize="12sp" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</LinearLayout>

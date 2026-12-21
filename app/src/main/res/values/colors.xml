@@ -1,0 +1,11 @@
+<resources>
+    <color name="canvas">#F3F6F5</color>
+    <color name="ink">#122E33</color>
+    <color name="muted">#50686B</color>
+    <color name="teal">#00675D</color>
+    <color name="ocean">#073D40</color>
+    <color name="mint">#D5F3E9</color>
+    <color name="sun">#FFCE79</color>
+    <color name="error">#9B3726</color>
+    <color name="paper">#FFFFFF</color>
+</resources>

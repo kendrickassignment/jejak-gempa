@@ -1,0 +1,4 @@
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@id/home" android:icon="@drawable/ic_wave" android:title="@string/home_title" />
+    <item android:id="@id/favorites" android:icon="@drawable/ic_bookmark" android:title="@string/favorite_title" />
+</menu>

@@ -1,0 +1,74 @@
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="12dp"
+    android:background="@drawable/bg_card"
+    android:foreground="?attr/selectableItemBackground"
+    android:clickable="true"
+    android:focusable="true">
+
+    <ImageView
+        android:id="@+id/rings"
+        android:layout_width="184dp"
+        android:layout_height="0dp"
+        app:layout_constraintTop_toTopOf="@id/content"
+        app:layout_constraintBottom_toBottomOf="@id/content"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:scaleType="centerCrop"
+        android:contentDescription="@null"
+        android:src="@drawable/rings"
+        android:visibility="gone" />
+
+    <LinearLayout
+        android:id="@+id/content"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:padding="16dp">
+
+        <TextView
+            android:id="@+id/magnitude"
+            style="@style/Heading"
+            android:layout_width="wrap_content"
+            android:background="@drawable/bg_badge"
+            android:gravity="center"
+            android:minWidth="62dp"
+            android:minHeight="54dp"
+            android:paddingHorizontal="8dp"
+            android:textSize="17sp" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="14dp"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/date"
+                style="@style/BodyText"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/title"
+                style="@style/ReportTitle" />
+
+            <TextView
+                android:id="@+id/depth"
+                style="@style/BodyText"
+                android:layout_marginTop="6dp"
+                android:textSize="13sp" />
+        </LinearLayout>
+
+        <ImageView
+            android:id="@+id/bookmark"
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:layout_gravity="top"
+            android:contentDescription="@string/saved"
+            android:src="@drawable/ic_saved" />
+    </LinearLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

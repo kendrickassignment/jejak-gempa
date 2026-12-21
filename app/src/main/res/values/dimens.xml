@@ -1,0 +1,5 @@
+<resources>
+    <dimen name="gutter">18dp</dimen>
+    <dimen name="header_top">16dp</dimen>
+    <dimen name="header_bottom">10dp</dimen>
+</resources>

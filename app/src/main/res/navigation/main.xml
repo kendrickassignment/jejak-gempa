@@ -1,0 +1,21 @@
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/main_graph"
+    app:startDestination="@id/home">
+
+    <fragment android:id="@+id/home"
+        android:name="id.jejakgempa.HomeFragment"
+        android:label="@string/home_title" />
+
+    <!-- The install-time split owns this destination. -->
+    <fragment android:id="@+id/favorites"
+        android:name="id.jejakgempa.favorite.FavoriteFragment"
+        android:label="@string/favorite_title"
+        app:moduleName="favorite" />
+
+    <fragment android:id="@+id/detail"
+        android:name="id.jejakgempa.DetailFragment"
+        android:label="@string/detail_title">
+        <argument android:name="quakeId" app:argType="string" />
+    </fragment>
+</navigation>

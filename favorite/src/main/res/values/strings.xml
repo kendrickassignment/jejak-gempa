@@ -1,0 +1,7 @@
+<resources>
+    <string name="favorite_info">Tersimpan di perangkat  ·  Sumber BMKG</string>
+    <string name="empty_favorites">Belum ada favorit.
+Buka detail gempa dan pilih Simpan ke favorit untuk membacanya di sini.</string>
+    <string name="open_feed">Telusuri gempa</string>
+    <string name="search_saved">Cari di favorit</string>
+</resources>

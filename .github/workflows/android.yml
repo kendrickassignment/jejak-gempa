@@ -15,7 +15,7 @@ concurrency:
 jobs:
   verify:
     name: Unit tests, coverage, lint and release
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 35
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
@@ -27,7 +27,11 @@ jobs:
           java-version: '21'
       - uses: gradle/actions/setup-gradle@0723195856401067f7a2779048b490ace7a47d7c
       - name: Install Android SDK
-        run: sdkmanager "platforms;android-37.2" "build-tools;37.0.0"
+        uses: android-actions/setup-android@9fc6c4e9069bf8d3d10b2204b1fb8f6ef7065407
+        with:
+          cmdline-tools-version: '17093898'
+          packages: 'platform-tools platforms;android-37.2 build-tools;37.0.0'
+          log-accepted-android-sdk-licenses: false
       - name: Check Kotlin formatting
         run: ./gradlew --max-workers=2 styleCheck
       - name: Run unit tests and measure core coverage
@@ -61,7 +65,7 @@ jobs:
 
   device:
     name: Android 35 · split, SQLCipher, rotation and LeakCanary
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
@@ -73,7 +77,11 @@ jobs:
           java-version: '21'
       - uses: gradle/actions/setup-gradle@0723195856401067f7a2779048b490ace7a47d7c
       - name: Install Android SDK
-        run: sdkmanager "platforms;android-37.2" "build-tools;37.0.0"
+        uses: android-actions/setup-android@9fc6c4e9069bf8d3d10b2204b1fb8f6ef7065407
+        with:
+          cmdline-tools-version: '17093898'
+          packages: 'platform-tools platforms;android-37.2 build-tools;37.0.0'
+          log-accepted-android-sdk-licenses: false
       - name: Build instrumentation and both install-time APKs
         run: ./gradlew --max-workers=2 assembleDebug :app:assembleDebugAndroidTest
       - name: Enable acceleration for the runner

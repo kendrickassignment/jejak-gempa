@@ -7,11 +7,11 @@
         android:name="id.jejakgempa.HomeFragment"
         android:label="@string/home_title" />
 
-    <!-- The install-time split owns this destination. -->
-    <fragment android:id="@+id/favorites"
-        android:name="id.jejakgempa.favorite.FavoriteFragment"
-        android:label="@string/favorite_title"
-        app:moduleName="favorite" />
+    <include-dynamic
+        android:id="@+id/favorites"
+        app:moduleName="favorite"
+        app:graphPackage="id.jejakgempa.favorite"
+        app:graphResName="favorite_graph" />
 
     <fragment android:id="@+id/detail"
         android:name="id.jejakgempa.DetailFragment"

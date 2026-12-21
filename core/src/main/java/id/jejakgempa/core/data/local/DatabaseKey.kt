@@ -13,7 +13,7 @@ import javax.crypto.SecretKey
 import javax.crypto.spec.GCMParameterSpec
 
 /** One random SQLCipher passphrase per installation. Only the wrapped bytes leave memory. */
-internal class DatabaseKey(private val context: Context) {
+internal class DatabaseKey(context: Context) {
     private val file = AtomicFile(File(context.noBackupFilesDir, "vault.key"))
 
     fun load(databaseExists: Boolean): ByteArray {

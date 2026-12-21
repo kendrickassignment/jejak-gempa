@@ -1,0 +1,9 @@
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    app:startDestination="@id/favorite_list">
+
+    <fragment
+        android:id="@+id/favorite_list"
+        android:name="id.jejakgempa.favorite.FavoriteFragment"
+        android:label="@string/favorite_title" />
+</navigation>

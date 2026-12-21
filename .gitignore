@@ -1,6 +1,9 @@
 .gradle/
 .kotlin/
-.idea/
+.idea/*
+!.idea/dictionaries/
+.idea/dictionaries/*
+!.idea/dictionaries/jejak_gempa.xml
 build/
 local.properties
 *.iml

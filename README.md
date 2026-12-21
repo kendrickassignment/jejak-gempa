@@ -33,17 +33,29 @@ adb install-multiple -r app/build/outputs/apk/debug/app-debug.apk favorite/build
 
 ## Perlindungan data
 
-| Mekanisme | Lokasi dan perilaku |
-| --- | --- |
-| Enkripsi | `core/data/local/EncryptedStore.kt` memasang SQLCipher di Room pada dispatcher IO. `DatabaseKey.kt` membungkus 32 byte acak per instalasi dengan AES-256-GCM Android Keystore. Hanya hasil pembungkusan yang ditulis ke direktori noBackupFilesDir. |
-| Pembaruan dari 1.0 | `LegacyMigration.kt` membaca database lama, mengimpor lalu memeriksa seluruh baris sebelum menghapus file lama. Jangan hapus data aplikasi jika pembaruan gagal. Kehilangan kunci membuat data lokal tak dapat dipulihkan. |
-| TLS | `core/data/remote/BmkgTransport.kt` menggunakan OkHttp CertificatePinner untuk [www.bmkg.go.id](https://www.bmkg.go.id/publik/gempa/dirasakan), pin SPKI sertifikat server dan penerbit Google Trust Services WE1. Redirect dan HTTP tanpa TLS dinonaktifkan. Rotasi kedua kunci memerlukan pembaruan aplikasi. |
-| Obfuscation | `app/build.gradle.kts` dan `app/proguard-rules.pro` mengaktifkan R8, minifikasi dan penyusutan resource pada release. Simpan mapping.txt secara privat untuk menerjemahkan stack trace. Artefak rilis perlu ditandatangani pengembang untuk distribusi. |
-| Cadangan | Manifest dan `data_extraction_rules.xml` mengecualikan database dari backup cloud serta transfer perangkat. |
+### Enkripsi
+
+`core/data/local/EncryptedStore.kt` memasang SQLCipher di Room pada dispatcher IO. `DatabaseKey.kt` membungkus 32 byte acak per instalasi dengan AES-256-GCM Android Keystore. Hanya hasil pembungkusan yang ditulis ke direktori noBackupFilesDir.
+
+### Pembaruan dari 1.0
+
+`LegacyMigration.kt` membaca database lama, mengimpor lalu memeriksa seluruh baris sebelum menghapus file lama. Jangan hapus data aplikasi jika pembaruan gagal. Kehilangan kunci membuat data lokal tak dapat dipulihkan.
+
+### TLS
+
+`core/data/remote/BmkgTransport.kt` menggunakan OkHttp CertificatePinner untuk [www.bmkg.go.id](https://www.bmkg.go.id/publik/gempa/dirasakan), pin SPKI sertifikat server dan penerbit Google Trust Services WE1. Redirect dan HTTP tanpa TLS dinonaktifkan. Rotasi kedua kunci memerlukan pembaruan aplikasi.
+
+### Obfuscation
+
+`app/build.gradle.kts` dan `app/proguard-rules.pro` mengaktifkan R8, minifikasi dan penyusutan resource pada release. Simpan mapping.txt secara privat untuk menerjemahkan stack trace. Artefak rilis perlu ditandatangani pengembang untuk distribusi.
+
+### Cadangan
+
+Manifest dan `data_extraction_rules.xml` mengecualikan database dari backup cloud serta transfer perangkat.
 
 ## Verifikasi
 
-[GitHub Actions](https://github.com/kendrickassignment/jejak-gempa/actions/workflows/android.yml) menjalankan unit test, laporan cakupan JaCoCo untuk core, ktlint, Android Lint, pemeriksaan kategori Performance, APK debug, dan bundel release. Job kedua menguji kedua split pada emulator API 35. Laporan tersedia di bagian Artifacts masing-masing run.
+[GitHub Actions](https://github.com/kendrickassignment/jejak-gempa/actions/workflows/android.yml) menjalankan unit test, laporan cakupan JaCoCo untuk core, ktlint, Android Lint, pemeriksaan kategori Performance, APK debug, dan bundel release. CI gagal jika laporan Android Lint memuat peringatan, error, atau temuan Performance dengan tingkat keparahan apa pun. Job kedua menguji kedua split pada emulator API 35. Laporan tersedia di bagian Artifacts masing-masing run.
 
 LeakCanary aktif di debug. `JourneyTest.kt` memakai DetectLeaksAfterTestSuccess sesudah ActivityScenario ditutup. Pengujian mengisi database lama dengan data simulasi, menggunakan database aktual dan mengganti sinkronisasi jaringan agar hasil konsisten. Tes memeriksa migrasi, tampilan portrait dan landscape, detail, simpan, navigasi ke fitur favorit dan hapus. Gunakan emulator uji baru tanpa data aplikasi saat menjalankan tes. Tangkapan layar pengujian memakai data simulasi.
 

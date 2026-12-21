@@ -45,7 +45,7 @@ class JourneyTest {
         loadKoinModules(module { factory { RefreshQuakes(offline) } })
 
         ActivityScenario.launch(MainActivity::class.java).use { screen ->
-            screen.await("portrait list") { findViewById<RecyclerView>(R.id.reports)?.childCount ?: 0 > 0 }
+            screen.await("portrait list") { (findViewById<RecyclerView>(R.id.reports)?.childCount ?: 0) > 0 }
             verifyVault()
             capture("home")
             screen.onActivity { it.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE }
@@ -107,7 +107,7 @@ class JourneyTest {
         do {
             instrumentation.waitForIdleSync()
             var done = false
-            onActivity { done = it.ready() }
+            onActivity { done = ready(it) }
             if (done) return
             SystemClock.sleep(100)
         } while (SystemClock.elapsedRealtime() < deadline)

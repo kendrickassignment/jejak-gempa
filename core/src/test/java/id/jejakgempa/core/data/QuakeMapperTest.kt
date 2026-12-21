@@ -55,7 +55,7 @@ class QuakeMapperTest {
     @Test
     fun searchMatchesFeltLocationsAndIncludesTheBoundary() {
         val quake = checkNotNull(dto.toEntity(0)).toDomain()
-        assertTrue(Search(" pACitaN ", MagnitudeFilter.FOUR).matches(quake))
+        assertTrue(Search(" PACITAN ", MagnitudeFilter.FOUR).matches(quake))
         assertTrue(Search("bantul").matches(quake))
         assertFalse(Search("Bantul", MagnitudeFilter.FIVE).matches(quake))
         assertFalse(Search("Solo").matches(quake))

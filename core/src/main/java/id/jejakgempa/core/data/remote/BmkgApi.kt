@@ -4,7 +4,7 @@ import com.google.gson.annotations.SerializedName
 import retrofit2.http.GET
 
 internal interface BmkgApi {
-    @GET("gempadirasakan.json")
+    @GET("dirasakan")
     suspend fun feltQuakes(): BmkgResponse
 }
 

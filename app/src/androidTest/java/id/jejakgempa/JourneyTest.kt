@@ -7,6 +7,7 @@ import android.graphics.Bitmap
 import android.os.SystemClock
 import android.view.View
 import android.widget.TextView
+import androidx.appcompat.app.AppCompatDelegate
 import androidx.recyclerview.widget.RecyclerView
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -77,6 +78,14 @@ class JourneyTest {
             screen.awaitButton(R.string.save)
             screen.onActivity { it.onBackPressedDispatcher.onBackPressed() }
             screen.await("original favorite preserved") { currentList()?.adapter?.itemCount == 1 }
+            screen.onActivity { it.findViewById<BottomNavigationView>(R.id.navigation).selectedItemId = R.id.home }
+            screen.await("list restored") { findViewById<RecyclerView>(R.id.reports)?.getChildAt(0) != null }
+            screen.onActivity { it.delegate.localNightMode = AppCompatDelegate.MODE_NIGHT_YES }
+            screen.await("night theme") {
+                val mode = resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK
+                mode == Configuration.UI_MODE_NIGHT_YES && findViewById<RecyclerView>(R.id.reports)?.getChildAt(0) != null
+            }
+            capture("night")
         }
     }
 
@@ -140,7 +149,7 @@ class JourneyTest {
             regions.forEachIndexed { index, region ->
                 db.execSQL(
                     "INSERT INTO quakes VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?)",
-                    arrayOf(
+                    arrayOf<Any>(
                         "fixture-$index", region, "III Morowali", listOf(3.8, 5.9, 3.1, 4.2, 3.6)[index],
                         listOf("5 km", "15 km", "11 km", "32 km", "9 km")[index], -2.75, 122.17,
                         1797749143000L - index * 86400000L, 1797750500000L, if (index == 2) 1 else 0

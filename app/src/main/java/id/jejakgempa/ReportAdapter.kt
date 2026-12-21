@@ -36,7 +36,7 @@ class ReportAdapter(private val onOpen: (String) -> Unit) : ListAdapter<QuakeUi,
                     root.setBackgroundResource(R.drawable.bg_feature)
                     rings.isVisible = true
                     magnitude.setBackgroundResource(R.drawable.bg_bright)
-                    title.setTextColor(root.context.getColor(R.color.paper))
+                    title.setTextColor(root.context.getColor(R.color.on_feature))
                     date.setTextColor(root.context.getColor(R.color.mint))
                     depth.setTextColor(root.context.getColor(R.color.mint))
                     bookmark.setColorFilter(root.context.getColor(R.color.sun))

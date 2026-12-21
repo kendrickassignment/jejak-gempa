@@ -1,0 +1,9 @@
+<resources>
+    <color name="canvas">#0C191C</color>
+    <color name="ink">#F0F7F5</color>
+    <color name="muted">#B0C5C6</color>
+    <color name="teal">#83E4CE</color>
+    <color name="error">#FFB49F</color>
+    <color name="paper">#182C30</color>
+    <color name="on_primary">#073D40</color>
+</resources>

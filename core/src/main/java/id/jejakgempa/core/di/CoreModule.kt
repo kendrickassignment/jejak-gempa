@@ -25,7 +25,7 @@ val coreModule = module {
     single { BmkgTransport.client() }
     single {
         Retrofit.Builder()
-            .baseUrl("https://${BmkgTransport.HOST}/DataMKG/TEWS/")
+            .baseUrl(BmkgTransport.BASE_URL)
             .client(get())
             .addConverterFactory(GsonConverterFactory.create())
             .build()

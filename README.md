@@ -29,7 +29,7 @@ adb install-multiple -r app/build/outputs/apk/debug/app-debug.apk favorite/build
 - **core/di** mendaftarkan API, penyimpanan terenkripsi, dan repository sebagai singleton Koin. Use case menggunakan factory. ViewModel memiliki scope fragment.
 - **app** memetakan Quake ke QuakeUi, mengoleksi StateFlow sesuai lifecycle serta mengelola daftar, detail dan navigasi. SavedStateHandle menyimpan kata pencarian dan filter.
 - **favorite** adalah dynamic feature install-time. DynamicNavHostFragment mengenali moduleName favorite. ReportRoute memusatkan argumen ID laporan untuk kedua tab.
-- Ketuk kartu untuk melihat detail, menyimpan atau menghapus favorit, membuka koordinat di peta dan membagikan laporan beserta tanggal dan sumber. Aplikasi eksternal hanya dibuka atas tindakan pengguna.
+- Tampilan mengikuti tema terang atau gelap perangkat. Ketuk kartu untuk melihat detail, menyimpan atau menghapus favorit, membuka koordinat di peta dan membagikan laporan beserta tanggal dan sumber. Aplikasi eksternal hanya dibuka atas tindakan pengguna.
 
 ## Perlindungan data
 
@@ -37,7 +37,7 @@ adb install-multiple -r app/build/outputs/apk/debug/app-debug.apk favorite/build
 | --- | --- |
 | Enkripsi | `core/data/local/EncryptedStore.kt` memasang SQLCipher di Room pada dispatcher IO. `DatabaseKey.kt` membungkus 32 byte acak per instalasi dengan AES-256-GCM Android Keystore. Hanya hasil pembungkusan yang ditulis ke direktori noBackupFilesDir. |
 | Pembaruan dari 1.0 | `LegacyMigration.kt` membaca database lama, mengimpor lalu memeriksa seluruh baris sebelum menghapus file lama. Jangan hapus data aplikasi jika pembaruan gagal. Kehilangan kunci membuat data lokal tak dapat dipulihkan. |
-| TLS | `core/data/remote/BmkgTransport.kt` menggunakan OkHttp CertificatePinner untuk data.bmkg.go.id, pin SPKI sertifikat server dan penerbit GeoTrust. Redirect dan HTTP tanpa TLS dinonaktifkan. Rotasi kedua kunci memerlukan pembaruan aplikasi. |
+| TLS | `core/data/remote/BmkgTransport.kt` menggunakan OkHttp CertificatePinner untuk [www.bmkg.go.id](https://www.bmkg.go.id/publik/gempa/dirasakan), pin SPKI sertifikat server dan penerbit Google Trust Services WE1. Redirect dan HTTP tanpa TLS dinonaktifkan. Rotasi kedua kunci memerlukan pembaruan aplikasi. |
 | Obfuscation | `app/build.gradle.kts` dan `app/proguard-rules.pro` mengaktifkan R8, minifikasi dan penyusutan resource pada release. Simpan mapping.txt secara privat untuk menerjemahkan stack trace. Artefak rilis perlu ditandatangani pengembang untuk distribusi. |
 | Cadangan | Manifest dan `data_extraction_rules.xml` mengecualikan database dari backup cloud serta transfer perangkat. |
 

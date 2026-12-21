@@ -8,4 +8,7 @@
     <color name="sun">#FFCE79</color>
     <color name="error">#9B3726</color>
     <color name="paper">#FFFFFF</color>
+    <color name="on_primary">#FFFFFF</color>
+    <color name="on_feature">#FFFFFF</color>
+    <color name="on_badge">#122E33</color>
 </resources>

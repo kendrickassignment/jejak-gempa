@@ -22,6 +22,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:gravity="center_vertical">
+
                 <com.google.android.material.textfield.TextInputLayout
                     style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
                     android:layout_width="0dp"
@@ -47,6 +48,7 @@
                         android:maxLength="80"
                         android:singleLine="true" />
                 </com.google.android.material.textfield.TextInputLayout>
+
                 <com.google.android.material.chip.ChipGroup
                     android:id="@+id/filters"
                     android:layout_width="wrap_content"
@@ -71,7 +73,6 @@
                         style="@style/FilterChip"
                         android:text="@string/five" />
                 </com.google.android.material.chip.ChipGroup>
-
 
                 <ImageButton
                     android:id="@+id/refresh"

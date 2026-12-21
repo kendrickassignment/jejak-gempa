@@ -21,6 +21,7 @@ class DetailFragment : Fragment(R.layout.fragment_detail) {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         val binding = FragmentDetailBinding.bind(view)
+        binding.hero.clipToOutline = true
         binding.toolbar.setNavigationOnClickListener { findNavController().navigateUp() }
         binding.save.setOnClickListener { model.toggle() }
         binding.map.setOnClickListener {

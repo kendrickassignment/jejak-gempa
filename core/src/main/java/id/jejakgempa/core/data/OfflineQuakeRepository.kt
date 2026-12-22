@@ -34,12 +34,13 @@ internal class OfflineQuakeRepository(
     }.flowOn(io)
 
     override fun refresh() = flow {
+        val dao = store.dao()
         val reports = api.feltQuakes().info?.reports.orEmpty()
         val now = clock.millis()
         val rows = reports.mapNotNull { it?.toEntity(now) }.distinctBy { it.id }
         if (rows.isEmpty()) throw IOException("Empty or invalid BMKG response")
-        store.dao().replaceFeed(rows)
-        emit(Unit)
+        dao.replaceFeed(rows)
+        emit(now)
     }.flowOn(io)
 
     override suspend fun setFavorite(id: String, saved: Boolean) = withContext(io) {

@@ -13,6 +13,46 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  security:
+    name: CodeQL for Android
+    permissions:
+      contents: read
+      security-events: write
+      packages: read
+      actions: read
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@0723195856401067f7a2779048b490ace7a47d7c
+      - name: Install Android SDK
+        uses: android-actions/setup-android@9fc6c4e9069bf8d3d10b2204b1fb8f6ef7065407
+        with:
+          cmdline-tools-version: '17093898'
+          packages: 'platform-tools platforms;android-37.2 build-tools;37.0.0'
+          log-accepted-android-sdk-licenses: false
+      - name: Initialize Kotlin and Java security analysis
+        uses: github/codeql-action/init@536ab0cf61cdc964bbc218ac93b5274e7c297b2c
+        with:
+          languages: java-kotlin
+          build-mode: manual
+          queries: security-extended
+      - name: Compile all modules under CodeQL
+        run: >-
+          ./gradlew --no-daemon --no-build-cache --max-workers=2
+          -Pkotlin.compiler.execution.strategy=in-process
+          :app:compileDebugKotlin :favorite:compileDebugKotlin
+      - name: Analyze and upload to GitHub code scanning
+        uses: github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c
+        with:
+          category: /language:java-kotlin
+
   verify:
     name: Unit tests, coverage, lint and release
     runs-on: ubuntu-24.04
@@ -64,7 +104,7 @@ jobs:
           retention-days: 14
 
   device:
-    name: Android 35 · split, SQLCipher, rotation and LeakCanary
+    name: Android 35 · recovery, LeakCanary and pinned R8 release
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -82,8 +122,12 @@ jobs:
           cmdline-tools-version: '17093898'
           packages: 'platform-tools platforms;android-37.2 build-tools;37.0.0'
           log-accepted-android-sdk-licenses: false
-      - name: Build instrumentation and both install-time APKs
-        run: ./gradlew --max-workers=2 assembleDebug :app:assembleDebugAndroidTest
+      - name: Verify independent BMKG certificate chains
+        run: python3 ci/check-pins.py
+      - name: Build instrumentation and both debug and optimized APKs
+        run: ./gradlew --max-workers=2 assembleDebug :app:assembleDebugAndroidTest assembleRelease
+      - name: Sign release splits with an ephemeral CI key
+        run: bash ci/sign-smoke.sh
       - name: Enable acceleration for the runner
         run: sudo chown "$USER" /dev/kvm
       - uses: ReactiveCircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d
@@ -93,7 +137,9 @@ jobs:
           target: google_apis
           profile: pixel_6
           disable-animations: true
-          script: bash ci/device.sh
+          script: |
+            bash ci/device.sh
+            bash ci/release.sh
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         if: always()
         with:

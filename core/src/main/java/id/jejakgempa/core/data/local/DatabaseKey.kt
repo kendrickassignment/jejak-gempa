@@ -2,31 +2,50 @@ package id.jejakgempa.core.data.local
 
 import android.content.Context
 import android.security.keystore.KeyGenParameterSpec
+import android.security.keystore.KeyPermanentlyInvalidatedException
 import android.security.keystore.KeyProperties
 import android.util.AtomicFile
 import java.io.File
 import java.security.KeyStore
 import java.security.SecureRandom
+import javax.crypto.AEADBadTagException
 import javax.crypto.Cipher
 import javax.crypto.KeyGenerator
 import javax.crypto.SecretKey
 import javax.crypto.spec.GCMParameterSpec
 
+internal class LostVaultKey : Exception()
+
 /** One random SQLCipher passphrase per installation. Only the wrapped bytes leave memory. */
 internal class DatabaseKey(context: Context) {
     private val file = AtomicFile(File(context.noBackupFilesDir, "vault.key"))
 
-    fun load(databaseExists: Boolean): ByteArray {
+    fun discard() {
+        val store = KeyStore.getInstance(PROVIDER).apply { load(null) }
+        if (store.containsAlias(ALIAS)) store.deleteEntry(ALIAS)
+        file.delete()
+        check(!file.baseFile.exists())
+    }
+
+    fun load(databaseExists: Boolean): ByteArray = try {
+        unwrapOrCreate(databaseExists)
+    } catch (_: KeyPermanentlyInvalidatedException) {
+        throw LostVaultKey()
+    } catch (_: AEADBadTagException) {
+        throw LostVaultKey()
+    }
+
+    private fun unwrapOrCreate(databaseExists: Boolean): ByteArray {
         val store = KeyStore.getInstance(PROVIDER).apply { load(null) }
         val key = store.getKey(ALIAS, null) as? SecretKey
         val cipher = Cipher.getInstance("AES/GCM/NoPadding")
         if (file.baseFile.exists()) {
             val wrapped = file.readFully()
-            check(wrapped.size == IV_LENGTH + KEY_LENGTH + TAG_BITS / 8)
-            cipher.init(Cipher.DECRYPT_MODE, checkNotNull(key), GCMParameterSpec(TAG_BITS, wrapped, 0, IV_LENGTH))
+            if (key == null || wrapped.size != IV_LENGTH + KEY_LENGTH + TAG_BITS / 8) throw LostVaultKey()
+            cipher.init(Cipher.DECRYPT_MODE, key, GCMParameterSpec(TAG_BITS, wrapped, 0, IV_LENGTH))
             return cipher.doFinal(wrapped, IV_LENGTH, wrapped.size - IV_LENGTH)
         }
-        check(!databaseExists) { "Missing wrapped key for an existing vault" }
+        if (databaseExists) throw LostVaultKey()
         val passphrase = ByteArray(KEY_LENGTH).also(SecureRandom()::nextBytes)
         cipher.init(Cipher.ENCRYPT_MODE, key ?: createWrappingKey())
         val iv = cipher.iv

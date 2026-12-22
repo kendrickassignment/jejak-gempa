@@ -12,6 +12,7 @@ import id.jejakgempa.core.domain.ObserveQuake
 import id.jejakgempa.core.domain.QuakeRepository
 import id.jejakgempa.core.domain.RefreshQuakes
 import id.jejakgempa.core.domain.SetFavorite
+import id.jejakgempa.core.domain.StorageRecovery
 import java.time.Clock
 import kotlinx.coroutines.Dispatchers
 import org.koin.android.ext.koin.androidContext
@@ -33,7 +34,9 @@ val coreModule = module {
     }
     single { DatabaseKey(androidContext()) }
     single { LegacyMigration(androidContext()) }
-    single<QuakeStore> { EncryptedStore(androidContext(), get(), get()) }
+    single { EncryptedStore(androidContext(), get(), get(), get()) }
+    single<QuakeStore> { get<EncryptedStore>() }
+    single<StorageRecovery> { get<EncryptedStore>() }
     single<QuakeRepository> { OfflineQuakeRepository(get(), get(), get(), get()) }
     factory { BrowseQuakes(get()) }
     factory { ObserveQuake(get()) }

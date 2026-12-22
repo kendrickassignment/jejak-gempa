@@ -20,5 +20,6 @@ class JejakApp : Application() {
 
 private val presentationModule = module {
     viewModel { (type: CollectionType) -> FeedViewModel(type, get(), get(), get()) }
+    viewModel { StorageViewModel(get()) }
     viewModel { DetailViewModel(get(), get(), get()) }
 }

@@ -9,7 +9,7 @@ adb shell wm density 420
 
 collect() {
     adb logcat -d -s AndroidRuntime:E LeakCanary:D TestRunner:I > evidence/runtime.log || true
-    for screen in home landscape detail favorite night; do
+    for screen in recovery home landscape detail favorite night; do
         adb exec-out run-as id.jejakgempa cat "cache/$screen.png" > "evidence/$screen.png" || true
     done
 }

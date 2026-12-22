@@ -3,28 +3,45 @@
     <words>
       <w>aarch</w>
       <w>acak</w>
+      <w>ada</w>
       <w>adalah</w>
+      <w>adopsi</w>
+      <w>akan</w>
       <w>akar</w>
+      <w>akses</w>
       <w>aktif</w>
       <w>aktual</w>
+      <w>algoritme</w>
+      <w>alternatif</w>
+      <w>alur</w>
+      <w>apa</w>
       <w>aplikasi</w>
       <w>appname</w>
       <w>argumen</w>
       <w>atau</w>
       <w>bagian</w>
       <w>bagikan</w>
+      <w>bandingkan</w>
       <w>bantul</w>
       <w>barat</w>
       <w>baru</w>
       <w>belum</w>
       <w>berada</w>
+      <w>berbeda</w>
       <w>berdasarkan</w>
+      <w>berhasil</w>
       <w>berikut</w>
       <w>berisi</w>
+      <w>berlaku</w>
       <w>bersamaan</w>
+      <w>bersih</w>
+      <w>bertindak</w>
+      <w>berubah</w>
       <w>beserta</w>
+      <w>bila</w>
       <w>bisa</w>
       <w>bmkg</w>
+      <w>buat</w>
       <w>bukan</w>
       <w>bundel</w>
       <w>cadangan</w>
@@ -36,27 +53,41 @@
       <w>coords</w>
       <w>daftar</w>
       <w>dalam</w>
+      <w>dan</w>
       <w>dapat</w>
       <w>darat</w>
       <w>dari</w>
+      <w>data</w>
+      <w>database</w>
       <w>daya</w>
+      <w>debug</w>
       <w>dengan</w>
+      <w>desember</w>
+      <w>detail</w>
+      <w>dialog</w>
       <w>dibaca</w>
       <w>dibuka</w>
+      <w>digunakan</w>
+      <w>dihapus</w>
+      <w>dikelola</w>
+      <w>dikembalikan</w>
       <w>dini</w>
       <w>dinonaktifkan</w>
       <w>dinormalisasi</w>
       <w>dipasang</w>
       <w>diperlukan</w>
+      <w>dipindahkan</w>
       <w>dipulihkan</w>
       <w>dirasakan</w>
       <w>direktori</w>
+      <w>disalin</w>
       <w>disimpan</w>
       <w>distribusi</w>
       <w>ditampilkan</w>
       <w>ditandatangani</w>
       <w>ditulis</w>
       <w>ditutup</w>
+      <w>diunduh</w>
       <w>dorg</w>
       <w>dynamicfeatures</w>
       <w>eksternal</w>
@@ -75,13 +106,18 @@
       <w>gunakan</w>
       <w>guncangan</w>
       <w>hanya</w>
+      <w>hapus</w>
       <w>hasil</w>
+      <w>hilang</w>
       <w>hingga</w>
       <w>implementasi</w>
+      <w>impor</w>
       <w>infogempa</w>
+      <w>ini</w>
       <w>instalasi</w>
       <w>izin</w>
       <w>jalankan</w>
+      <w>jalur</w>
       <w>jangan</w>
       <w>jaringan</w>
       <w>jejak</w>
@@ -92,44 +128,61 @@
       <w>kategori</w>
       <w>kedalaman</w>
       <w>kedua</w>
+      <w>keduanya</w>
+      <w>kegagalan</w>
       <w>kehilangan</w>
       <w>kejadian</w>
       <w>keluar</w>
       <w>kembali</w>
       <w>keparahan</w>
+      <w>kerusakan</w>
       <w>ketika</w>
       <w>ketuk</w>
+      <w>kirim</w>
       <w>koin</w>
       <w>koneksi</w>
       <w>konfigurasi</w>
+      <w>konfirmasi</w>
       <w>konsisten</w>
       <w>kontrak</w>
       <w>koordinat</w>
       <w>koreksi</w>
       <w>ktlint</w>
+      <w>kueri</w>
       <w>kunci</w>
+      <w>kuncinya</w>
+      <w>lagi</w>
       <w>lalu</w>
+      <w>lama</w>
+      <w>lanjut</w>
+      <w>lanjutkan</w>
       <w>laporan</w>
       <w>laut</w>
       <w>layanan</w>
       <w>layar</w>
       <w>lebih</w>
+      <w>lemah</w>
       <w>lihat</w>
       <w>lokal</w>
       <w>lokasi</w>
       <w>magnitudo</w>
+      <w>masa</w>
       <w>masing</w>
       <w>maupun</w>
+      <w>melalui</w>
       <w>melihat</w>
       <w>memakai</w>
+      <w>memaksa</w>
       <w>memasang</w>
       <w>membaca</w>
       <w>membacanya</w>
       <w>membagikan</w>
       <w>membantu</w>
+      <w>membatalkan</w>
       <w>membuat</w>
       <w>membuka</w>
       <w>membungkus</w>
+      <w>membutuhkan</w>
       <w>memeriksa</w>
       <w>memerlukan</w>
       <w>memetakan</w>
@@ -139,8 +192,10 @@
       <w>memuat</w>
       <w>memusatkan</w>
       <w>mencari</w>
+      <w>mendadak</w>
       <w>mendaftarkan</w>
       <w>mendukung</w>
+      <w>menerima</w>
       <w>menerjemahkan</w>
       <w>mengaktifkan</w>
       <w>mengecualikan</w>
@@ -159,56 +214,87 @@
       <w>menguji</w>
       <w>menjadi</w>
       <w>menjalankan</w>
+      <w>menunggu</w>
+      <w>menyajikan</w>
       <w>menyediakan</w>
+      <w>menyetujui</w>
       <w>menyimpan</w>
       <w>merasakan</w>
       <w>migrasi</w>
+      <w>minggu</w>
       <w>minifikasi</w>
       <w>morowali</w>
+      <w>nama</w>
       <w>navigasi</w>
+      <w>negosiasi</w>
+      <w>nyata</w>
+      <w>otomatis</w>
       <w>pacitan</w>
+      <w>pada</w>
       <w>pangandaran</w>
+      <w>pastikan</w>
       <w>pathlib</w>
       <w>pembaca</w>
       <w>pembaruan</w>
+      <w>pembatalan</w>
+      <w>pemberitahuan</w>
       <w>pembungkusan</w>
       <w>pemeriksaan</w>
+      <w>pemulihan</w>
       <w>pencarian</w>
       <w>penerbit</w>
+      <w>pengelola</w>
       <w>pengembang</w>
       <w>pengguna</w>
+      <w>penghapusan</w>
       <w>pengujian</w>
       <w>penyimpanan</w>
       <w>penyusutan</w>
       <w>perangkat</w>
       <w>perbarui</w>
       <w>perbesaran</w>
+      <w>pergantian</w>
       <w>periksa</w>
       <w>peringatan</w>
       <w>perintah</w>
       <w>perlindungan</w>
       <w>perlu</w>
+      <w>permanen</w>
+      <w>persetujuan</w>
+      <w>pertahankan</w>
       <w>pertama</w>
       <w>perubahan</w>
       <w>pilih</w>
+      <w>pilihan</w>
+      <w>pin</w>
       <w>pinner</w>
       <w>privat</w>
       <w>proyek</w>
       <w>publik</w>
       <w>pusat</w>
+      <w>rantai</w>
+      <w>resmi</w>
+      <w>rilis</w>
       <w>rotasi</w>
+      <w>ruang</w>
+      <w>rusak</w>
       <w>saat</w>
+      <w>sambil</w>
       <w>sebagai</w>
       <w>sebelum</w>
       <w>secara</w>
       <w>selatan</w>
       <w>seluruh</w>
+      <w>sementara</w>
       <w>semua</w>
       <w>seram</w>
       <w>serta</w>
       <w>sertifikat</w>
+      <w>server</w>
       <w>sesuai</w>
       <w>sesudah</w>
+      <w>setelah</w>
+      <w>setiap</w>
       <w>setlocal</w>
       <w>simpan</w>
       <w>simulasi</w>
@@ -217,9 +303,13 @@
       <w>sistem</w>
       <w>skenario</w>
       <w>spdx</w>
+      <w>sudah</w>
       <w>sumber</w>
       <w>tambahan</w>
+      <w>tambahkan</w>
       <w>tampilan</w>
+      <w>tanda</w>
+      <w>tangan</w>
       <w>tanggal</w>
       <w>tangkapan</w>
       <w>tanpa</w>
@@ -232,17 +322,28 @@
       <w>terakhir</w>
       <w>terang</w>
       <w>terenkripsi</w>
+      <w>terkonfirmasi</w>
+      <w>teroptimasi</w>
       <w>tersedia</w>
       <w>tersimpan</w>
+      <w>terverifikasi</w>
       <w>tetap</w>
       <w>tidak</w>
       <w>timur</w>
       <w>tindakan</w>
+      <w>tindih</w>
       <w>tombol</w>
       <w>transaksi</w>
+      <w>tumpang</w>
+      <w>uji</w>
+      <w>ulang</w>
       <w>untuk</w>
+      <w>usang</w>
+      <w>validasi</w>
       <w>verifikasi</w>
+      <w>versi</w>
       <w>waktu</w>
+      <w>yang</w>
     </words>
   </dictionary>
 </component>

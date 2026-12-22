@@ -10,9 +10,13 @@ import android.widget.TextView
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.recyclerview.widget.RecyclerView
 import androidx.test.core.app.ActivityScenario
+import androidx.test.espresso.Espresso.onView
+import androidx.test.espresso.action.ViewActions.click
+import androidx.test.espresso.matcher.ViewMatchers.withId
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import com.google.android.material.bottomnavigation.BottomNavigationView
+import com.google.android.material.navigation.NavigationBarView
+import com.google.android.material.navigationrail.NavigationRailView
 import id.jejakgempa.core.domain.QuakeRepository
 import id.jejakgempa.core.domain.RefreshQuakes
 import java.io.File
@@ -37,14 +41,25 @@ class JourneyTest {
     @Test
     fun migrateRotateAndToggleFavorite() {
         check(!context.getDatabasePath("jejak-secure.db").exists()) { "Use a fresh emulator or clean test install" }
+        val key = File(context.noBackupFilesDir, "vault.key")
+        check(!key.exists() && !context.getDatabasePath("jejak.db").exists())
         seedLegacyReports()
+        // A damaged wrapped key must never erase the legacy source.
+        key.writeBytes(byteArrayOf(1, 2, 3))
         val repository = GlobalContext.get().get<QuakeRepository>()
         val offline = object : QuakeRepository by repository {
-            override fun refresh() = flowOf(Unit)
+            override fun refresh() = flowOf(1797750500000L)
         }
         loadKoinModules(module { factory { RefreshQuakes(offline) } })
 
         ActivityScenario.launch(MainActivity::class.java).use { screen ->
+            screen.await("recovery controls") { findViewById<View>(R.id.reset)?.isShown == true }
+            capture("recovery")
+            onView(withId(R.id.reset)).perform(click())
+            onView(withId(android.R.id.button2)).perform(click())
+            check(key.length() == 3L && context.getDatabasePath("jejak.db").exists())
+            onView(withId(R.id.reset)).perform(click())
+            onView(withId(android.R.id.button1)).perform(click())
             screen.await("portrait list") { (findViewById<RecyclerView>(R.id.reports)?.childCount ?: 0) > 0 }
             verifyVault()
             capture("home")
@@ -53,6 +68,7 @@ class JourneyTest {
                 val list = findViewById<RecyclerView>(R.id.reports)
                 val card = list?.getChildAt(0)
                 resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE &&
+                    findViewById<View>(R.id.navigation) is NavigationRailView &&
                     card != null && card.height > 0 && card.bottom <= list.height &&
                     card.height == card.findViewById<View>(R.id.content).height
             }
@@ -69,7 +85,7 @@ class JourneyTest {
             screen.awaitButton(R.string.unsave)
             screen.onActivity { it.onBackPressedDispatcher.onBackPressed() }
             screen.await("home after save") { findViewById<View>(R.id.reports)?.isShown == true }
-            screen.onActivity { it.findViewById<BottomNavigationView>(R.id.navigation).selectedItemId = R.id.favorites }
+            screen.onActivity { it.findViewById<NavigationBarView>(R.id.navigation).selectedItemId = R.id.favorites }
             screen.await("original and new favorites in split") { currentList()?.adapter?.itemCount == 2 }
             capture("favorite")
             screen.onActivity { it.currentList()!!.getChildAt(0).performClick() }
@@ -78,7 +94,7 @@ class JourneyTest {
             screen.awaitButton(R.string.save)
             screen.onActivity { it.onBackPressedDispatcher.onBackPressed() }
             screen.await("original favorite preserved") { currentList()?.adapter?.itemCount == 1 }
-            screen.onActivity { it.findViewById<BottomNavigationView>(R.id.navigation).selectedItemId = R.id.home }
+            screen.onActivity { it.findViewById<NavigationBarView>(R.id.navigation).selectedItemId = R.id.home }
             screen.await("list restored") { findViewById<RecyclerView>(R.id.reports)?.getChildAt(0) != null }
             screen.onActivity { it.delegate.localNightMode = AppCompatDelegate.MODE_NIGHT_YES }
             screen.await("night theme") {

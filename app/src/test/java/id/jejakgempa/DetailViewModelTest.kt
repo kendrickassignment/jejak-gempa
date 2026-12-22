@@ -71,7 +71,7 @@ class DetailViewModelTest {
             }
 
             override fun observe(type: CollectionType) = flowOf(emptyList<Quake>())
-            override fun refresh() = flowOf(Unit)
+            override fun refresh() = flowOf(0L)
 
             override suspend fun setFavorite(id: String, saved: Boolean): Unit = throw IOException("write")
         }

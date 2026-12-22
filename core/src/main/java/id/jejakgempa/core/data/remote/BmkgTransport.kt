@@ -9,12 +9,12 @@ internal object BmkgTransport {
 
     const val BASE_URL = "https://$HOST/publik/gempa/"
 
-    // SHA-256 SPKI. Recheck the BMKG leaf and Google Trust Services WE1 intermediate before renewal.
-    private const val LEAF = "sha256/SZae3x3O/sUJUhfP1X2hA5hLO97YkSyIRQdb6N382iQ="
-    private const val ISSUER = "sha256/kIdp6NNEd8wsugYyyIYFsi1ylMCED3hZbSR8ZFsa/A4="
+    // Independent BMKG chains observed 2026-12-22. See the pin rotation procedure in README.
+    private const val ECDSA_WE1 = "sha256/kIdp6NNEd8wsugYyyIYFsi1ylMCED3hZbSR8ZFsa/A4="
+    private const val RSA_WR1 = "sha256/yDu9og255NN5GEf+Bwa9rTrqFQ0EydZ0r1FCh9TdAW4="
 
     fun client(): OkHttpClient = OkHttpClient.Builder()
-        .certificatePinner(CertificatePinner.Builder().add(HOST, LEAF, ISSUER).build())
+        .certificatePinner(CertificatePinner.Builder().add(HOST, ECDSA_WE1, RSA_WR1).build())
         .followRedirects(false)
         .followSslRedirects(false)
         .callTimeout(20, TimeUnit.SECONDS)

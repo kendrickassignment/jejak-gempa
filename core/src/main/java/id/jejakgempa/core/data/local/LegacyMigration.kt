@@ -18,6 +18,10 @@ internal interface LegacyImportDao {
 
 /** Upgrade from 1.0. Read the old file without changing it, then verify the committed copy. */
 internal class LegacyMigration(private val context: Context) {
+    fun discardSource() {
+        if (context.getDatabasePath(LEGACY).exists()) check(context.deleteDatabase(LEGACY))
+    }
+
     fun importIfNeeded(database: QuakeDatabase) {
         val source = context.getDatabasePath(LEGACY)
         if (!source.exists()) return

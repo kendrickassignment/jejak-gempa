@@ -78,7 +78,6 @@ class HomeFragment : Fragment(R.layout.fragment_feed) {
             state.syncFailed && state.total == 0 -> R.string.failed
             state.rows.isEmpty() && state.total > 0 -> R.string.no_matches
             state.syncFailed -> R.string.cached
-            !state.busy && state.total == 0 -> R.string.failed
             else -> null
         }
         warning.isVisible = message != null

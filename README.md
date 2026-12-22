@@ -39,11 +39,15 @@ adb install-multiple -r app/build/outputs/apk/debug/app-debug.apk favorite/build
 
 ### Pembaruan dari 1.0
 
-`LegacyMigration.kt` membaca database lama, mengimpor lalu memeriksa seluruh baris sebelum menghapus file lama. Jangan hapus data aplikasi jika pembaruan gagal. Kehilangan kunci membuat data lokal tak dapat dipulihkan.
+`LegacyMigration.kt` membaca database lama, mengimpor lalu memeriksa seluruh baris sebelum menghapus file lama. Jangan hapus data aplikasi jika pembaruan gagal. Jika kunci tidak bisa digunakan, daftar dan favorit menunggu pemulihan. **Coba lagi** tidak menghapus apa pun. Pengguna dapat membatalkan dialog. Jika pengguna menyetujui, aplikasi memeriksa ulang kerusakan sebelum bertindak. Kunci yang hilang membutuhkan penyimpanan terenkripsi baru. Bila impor gagal, pilihan lanjut tanpa data lama hanya menghapus sumber lama. Kegagalan sementara tidak menawarkan penghapusan.
 
-### TLS
+### TLS dan rotasi pin
 
-`core/data/remote/BmkgTransport.kt` menggunakan OkHttp CertificatePinner untuk [www.bmkg.go.id](https://www.bmkg.go.id/publik/gempa/dirasakan), pin SPKI sertifikat server dan penerbit Google Trust Services WE1. Redirect dan HTTP tanpa TLS dinonaktifkan. Rotasi kedua kunci memerlukan pembaruan aplikasi.
+OkHttp CertificatePinner di `core/data/remote/BmkgTransport.kt` memeriksa SHA-256 SPKI untuk [www.bmkg.go.id](https://www.bmkg.go.id/publik/gempa/dirasakan) setelah validasi TLS dan nama host. Redirect dinonaktifkan. Pada 22 Desember 2026 server menyediakan dua rantai dengan kunci berbeda, ECDSA melalui [WE1](https://i.pki.goog/we1.pem) dan GTS Root R4, serta RSA melalui [WR1](https://i.pki.goog/wr1.pem) dan GTS Root R1. Keduanya dikelola Google Trust Services. Pin alternatif hanya berlaku saat server menyajikan jalur yang cocok. Aplikasi tidak memaksa negosiasi ulang dengan algoritme lebih lemah.
+
+1. Periksa kedua rantai setiap minggu, sebelum rilis, dan saat ada pemberitahuan rotasi. Jalankan `python3 ci/check-pins.py` di Ubuntu atau mulai Android CI melalui menu Actions. Bandingkan kunci dengan sertifikat penerbit resmi dan konfirmasi jalur baru dengan pengelola layanan.
+2. Sebelum pergantian, tambahkan pin terverifikasi untuk jalur baru dan pertahankan pin lama. Sesuaikan daftar pin transisi dan pengujian di CI. Rilis dengan masa tumpang tindih dan uji APK teroptimasi di perangkat.
+3. Setelah migrasi server dan adopsi aplikasi terkonfirmasi, hapus pin usang sambil mempertahankan cadangan independen. Jika server berubah mendadak ke jalur lain, pertahankan validasi, gunakan data lokal, verifikasi jalur baru dan kirim pembaruan. Jangan menerima pin otomatis dari koneksi yang gagal.
 
 ### Obfuscation
 
@@ -55,8 +59,10 @@ Manifest dan `data_extraction_rules.xml` mengecualikan database dari backup clou
 
 ## Verifikasi
 
-[GitHub Actions](https://github.com/kendrickassignment/jejak-gempa/actions/workflows/android.yml) menjalankan unit test, laporan cakupan JaCoCo untuk core, ktlint, Android Lint, pemeriksaan kategori Performance, APK debug, dan bundel release. CI gagal jika laporan Android Lint memuat peringatan, error, atau temuan Performance dengan tingkat keparahan apa pun. Job kedua menguji kedua split pada emulator API 35. Laporan tersedia di bagian Artifacts masing-masing run.
+[GitHub Actions](https://github.com/kendrickassignment/jejak-gempa/actions/workflows/android.yml) menjalankan unit test, laporan cakupan JaCoCo untuk core, ktlint, Android Lint, pemeriksaan kategori Performance, APK debug, dan bundel release. CI gagal jika laporan Android Lint memuat peringatan, error, atau temuan Performance dengan tingkat keparahan apa pun. CodeQL memeriksa Kotlin dan Java dengan kueri security-extended. Job perangkat menguji kedua split pada emulator API 35. Laporan tersedia di bagian Artifacts masing-masing run.
 
-LeakCanary aktif di debug. `JourneyTest.kt` memakai DetectLeaksAfterTestSuccess sesudah ActivityScenario ditutup. Pengujian mengisi database lama dengan data simulasi, menggunakan database aktual dan mengganti sinkronisasi jaringan agar hasil konsisten. Tes memeriksa migrasi, tampilan portrait dan landscape, detail, simpan, navigasi ke fitur favorit dan hapus. Gunakan emulator uji baru tanpa data aplikasi saat menjalankan tes. Tangkapan layar pengujian memakai data simulasi.
+LeakCanary aktif di debug. `JourneyTest.kt` memakai DetectLeaksAfterTestSuccess sesudah ActivityScenario ditutup. Pengujian mengisi database lama dengan data simulasi, menggunakan database aktual dan mengganti sinkronisasi jaringan agar hasil konsisten. Tes memeriksa migrasi, tampilan portrait dan landscape, detail, simpan, navigasi ke fitur favorit dan hapus. Gunakan emulator uji baru tanpa data aplikasi saat menjalankan tes. Tes juga memeriksa pembatalan dan persetujuan pemulihan, serta navigation rail di landscape.
+
+Setelah uji debug, CI memasang kedua APK release dengan tanda tangan sementara pada emulator bersih. `ci/release.sh` memeriksa laporan, magnitudo dan waktu sinkron dari jaringan nyata. Uji ini memerlukan akses ke BMKG. Gambar release berasal dari layanan nyata. Gambar debug memakai data simulasi.
 
 Untuk pemeriksaan tambahan di Android Studio, gunakan **Code → Inspect Code → Whole project** dan periksa kategori Performance. Jalankan juga skenario kehilangan koneksi, pembaruan manual, perbesaran font, dan tombol kembali sistem.

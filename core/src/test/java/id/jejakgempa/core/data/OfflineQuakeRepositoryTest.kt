@@ -98,7 +98,7 @@ class OfflineQuakeRepositoryTest {
 private class MemoryDao :
     QuakeDao(),
     QuakeStore {
-    override fun dao(): QuakeDao = this
+    override suspend fun dao(): QuakeDao = this
     private val rows = MutableStateFlow<List<QuakeEntity>>(emptyList())
     override fun recent() = rows.map { it.filter(QuakeEntity::recent) }
     override fun favorites() = rows.map { it.filter(QuakeEntity::saved) }

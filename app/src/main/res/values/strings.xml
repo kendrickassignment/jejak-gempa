@@ -16,7 +16,7 @@
     <string name="updated">Sinkron %1$s</string>
     <string name="failed">Gagal memperbarui. Periksa koneksi dan coba lagi.</string>
     <string name="cached">Gagal memperbarui. Data terakhir ditampilkan.</string>
-    <string name="db_error">Data lokal tidak dapat dibaca. Buka kembali aplikasi.</string>
+    <string name="db_error">Data lokal tidak dapat dibaca. Coba lagi.</string>
     <string name="no_matches">Tidak ada laporan yang cocok.
 Coba wilayah lain atau pilih Semua.</string>
     <string name="back">Kembali</string>
@@ -36,4 +36,14 @@ Coba wilayah lain atau pilih Semua.</string>
     <string name="notice">Katalog ini bukan layanan peringatan dini.</string>
     <string name="share">Bagikan laporan</string>
     <string name="share_report">Gempa dirasakan • %1$s\n%2$s\nMagnitudo %3$s • Kedalaman %4$s\n%5$s\nSumber BMKG • https://www.bmkg.go.id/data/gempabumi\nLaporan kejadian, bukan peringatan dini.</string>
+    <string name="storage_title">Penyimpanan tidak dapat dibuka</string>
+    <string name="storage_retry">Coba lagi</string>
+    <string name="storage_temporary">Periksa ruang penyimpanan dan pastikan perangkat sudah dibuka kuncinya. Data tetap tersimpan.</string>
+    <string name="storage_key">Kunci untuk membaca data lokal hilang atau rusak. Coba lagi sebelum membuat penyimpanan baru.</string>
+    <string name="storage_legacy">Data versi lama belum berhasil dipindahkan. Coba lagi jika ingin mempertahankan favorit lama.</string>
+    <string name="new_vault">Buat penyimpanan baru</string>
+    <string name="skip_import">Lanjut tanpa data lama</string>
+    <string name="confirm_vault">Hapus laporan dan favorit di penyimpanan terenkripsi perangkat ini? Favorit yang dihapus tidak dapat dikembalikan. Laporan akan diunduh lagi dari BMKG.</string>
+    <string name="confirm_legacy">Hapus database versi lama? Favorit lama yang belum berhasil disalin akan hilang permanen. Data di penyimpanan baru tetap ada.</string>
+    <string name="erase">Hapus dan lanjutkan</string>
 </resources>

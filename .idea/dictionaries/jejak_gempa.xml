@@ -6,6 +6,7 @@
       <w>ada</w>
       <w>adalah</w>
       <w>adopsi</w>
+      <w>afile</w>
       <w>akan</w>
       <w>akar</w>
       <w>akses</w>
@@ -27,6 +28,7 @@
       <w>baru</w>
       <w>belum</w>
       <w>berada</w>
+      <w>berasal</w>
       <w>berbeda</w>
       <w>berdasarkan</w>
       <w>berhasil</w>
@@ -47,6 +49,7 @@
       <w>cadangan</w>
       <w>cakupan</w>
       <w>certificatepinner</w>
+      <w>checkend</w>
       <w>coba</w>
       <w>cocok</w>
       <w>comspec</w>
@@ -90,7 +93,10 @@
       <w>diunduh</w>
       <w>dorg</w>
       <w>dynamicfeatures</w>
+      <w>ecdhe</w>
+      <w>ecdsa</w>
       <w>eksternal</w>
+      <w>enddate</w>
       <w>endlocal</w>
       <w>enkripsi</w>
       <w>entri</w>
@@ -100,19 +106,24 @@
       <w>findall</w>
       <w>fitur</w>
       <w>gagal</w>
+      <w>gambar</w>
       <w>garut</w>
       <w>gelap</w>
       <w>gempa</w>
+      <w>getprop</w>
       <w>gunakan</w>
       <w>guncangan</w>
       <w>hanya</w>
       <w>hapus</w>
+      <w>hashlib</w>
       <w>hasil</w>
       <w>hilang</w>
       <w>hingga</w>
       <w>implementasi</w>
       <w>impor</w>
+      <w>independen</w>
       <w>infogempa</w>
+      <w>ingin</w>
       <w>ini</w>
       <w>instalasi</w>
       <w>izin</w>
@@ -191,6 +202,7 @@
       <w>mempertahankan</w>
       <w>memuat</w>
       <w>memusatkan</w>
+      <w>menawarkan</w>
       <w>mencari</w>
       <w>mendadak</w>
       <w>mendaftarkan</w>
@@ -227,8 +239,10 @@
       <w>nama</w>
       <w>navigasi</w>
       <w>negosiasi</w>
+      <w>noout</w>
       <w>nyata</w>
       <w>otomatis</w>
+      <w>outform</w>
       <w>pacitan</w>
       <w>pada</w>
       <w>pangandaran</w>
@@ -268,8 +282,10 @@
       <w>pilihan</w>
       <w>pin</w>
       <w>pinner</w>
+      <w>pkey</w>
       <w>privat</w>
       <w>proyek</w>
+      <w>pubin</w>
       <w>publik</w>
       <w>pusat</w>
       <w>rantai</w>
@@ -291,11 +307,14 @@
       <w>serta</w>
       <w>sertifikat</w>
       <w>server</w>
+      <w>servername</w>
       <w>sesuai</w>
+      <w>sesuaikan</w>
       <w>sesudah</w>
       <w>setelah</w>
       <w>setiap</w>
       <w>setlocal</w>
+      <w>showcerts</w>
       <w>simpan</w>
       <w>simulasi</w>
       <w>sinkron</w>
@@ -334,6 +353,7 @@
       <w>tindih</w>
       <w>tombol</w>
       <w>transaksi</w>
+      <w>transisi</w>
       <w>tumpang</w>
       <w>uji</w>
       <w>ulang</w>

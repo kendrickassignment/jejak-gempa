@@ -117,7 +117,7 @@ class FeedViewModelTest {
                 emit(item.syncedAt)
             }
 
-            override suspend fun setFavorite(id: String, saved: Boolean) = error("Unexpected write")
+            override suspend fun setFavorite(id: String, saved: Boolean) = error("Unexpected write for $id (saved=$saved)")
         }
         val model = FeedViewModel(type, SavedStateHandle(), BrowseQuakes(repository), RefreshQuakes(repository))
         backgroundScope.launch { model.state.collect { states.add(it) } }

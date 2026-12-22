@@ -7,7 +7,7 @@ from pathlib import Path
 
 host = "www.bmkg.go.id"
 source = Path("core/src/main/java/id/jejakgempa/core/data/remote/BmkgTransport.kt").read_text()
-pins = set(re.findall(r'sha256/([A-Za-z0-9+/]{43}=)', source))
+pins = set(re.findall("sha256/([A-Za-z0-9+/]{43}=)", source))
 if len(pins) != 2:
     raise SystemExit("Expected two distinct production issuer pins")
 
